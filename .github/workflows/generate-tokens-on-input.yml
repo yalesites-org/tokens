@@ -7,6 +7,11 @@ on:
     paths:
       - "tokens/**/*.json"
       - "tokens/**/*.yml"
+      # The Style Dictionary config shapes every built value, so a change to it
+      # needs a release too.
+      - "sd.config.js"
+  # Lets a maintainer cut a release by hand when a merge did not trigger one.
+  workflow_dispatch:
 
 jobs:
   generate_tokens:
