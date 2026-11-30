@@ -15,6 +15,9 @@ on:
 
 jobs:
   generate_tokens:
+    # A manual run can be started from any branch. Only main may commit
+    # build output and cut a release.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
