@@ -389,7 +389,7 @@ button-cta-themes:
     background:
       value: "{color.blue.light.value}"
     text:
-      value: "{color.basic.white.value}"
+      value: "{color.gray.800.value}"
     slot-one:
       value: "{color.blue.yale.value}"
     slot-two:
@@ -410,7 +410,7 @@ button-cta-themes:
     background:
       value: "{color.blue.pewter.value}"
     text:
-      value: "{color.basic.white.value}"
+      value: "{color.gray.800.value}"
     slot-one:
       value: "{color.blue.yale.value}"
     slot-two:
