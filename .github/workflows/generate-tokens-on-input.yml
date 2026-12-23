@@ -10,8 +10,19 @@ on:
       # The Style Dictionary config shapes every built value, so a change to it
       # needs a release too.
       - "sd.config.js"
+      # The build scripts and dependency versions shape the published output,
+      # so a fix that only touches them needs a release too.
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
   # Lets a maintainer cut a release by hand when a merge did not trigger one.
   workflow_dispatch:
+
+# Two pushes to main close together must release one after the other. Without
+# this, the second run can be skipped. Queue it, never cancel a release midway.
+concurrency:
+  group: generate-tokens-release
+  cancel-in-progress: false
 
 jobs:
   generate_tokens:
@@ -21,9 +32,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
+        with:
+          # Build from the latest main, not the commit that triggered a queued run.
+          ref: main
       - name: Install Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install Node Dependencies
@@ -33,7 +47,7 @@ jobs:
       - name: Build Style Dictionary
         run: npm run build
       - name: Commit Generated Platform Deliverables
-        uses: EndBug/add-and-commit@v7
+        uses: EndBug/add-and-commit@v9
         with:
           add: "build -f"
           message: "build: update design tokens"
@@ -43,7 +57,7 @@ jobs:
           YALESITES_BUILD_TOKEN: ${{secrets.YALESITES_BUILD_TOKEN}}
         run: npm run semantic-release
       - name: Remove Build Directory
-        uses: EndBug/add-and-commit@v7
+        uses: EndBug/add-and-commit@v9
         with:
           remove: "--cached -r build"
           message: "build: removed build directory from git"

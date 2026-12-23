@@ -30,6 +30,12 @@ Any time something is changed in the `tokens` directory and pushed to the main b
 
 This is an entirely automated process, so however tokens get updated, whether by Figma, or manually, the release process will be run.
 
+`main` is protected: changes land by pull request with one approving review and a passing `build` check. The release also runs when `scripts/**`, `package.json` or `package-lock.json` change. For hotfix steps, including running a release by hand when no path filter matches, see [docs/hotfix.md](docs/hotfix.md).
+
+### Next-major work
+
+Tokens has only a `main` branch, and every merge to it can release. Work for the next major version either lands on `main` as a breaking change (a `feat!:` commit, which publishes 2.0 and stays isolated from 1.x consumers that use a caret range), or waits on a feature branch until it is ready. A `1.x` maintenance branch is created only if a 1.x fix is needed after 2.0 ships.
+
 ## Installation
 
 <details><summary>Prerequisites</summary>

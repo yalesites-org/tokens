@@ -1,0 +1,25 @@
+name: Build
+
+# Runs on every pull request to main, so the "build" check can gate merging.
+# It runs the same build as the release, including the token shape assertion.
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Node Dependencies
+        run: npm ci
+        env:
+          YALESITES_BUILD_TOKEN: ${{ secrets.YALESITES_BUILD_TOKEN }}
+      - name: Build Style Dictionary and assert token shape
+        run: npm run build
